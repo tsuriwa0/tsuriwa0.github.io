@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和風ゲーム横丁</title>
+<meta name="claude:search" content="和風ゲーム横丁は、個人制作のブラウザゲームの体験版を集めたホームページ。デッキ構築カードバトル「バトラーサガ」、ブロック崩し防衛「崩し祭」、消しゴム対戦「魔改造消しバト」、はたらく車の相撲「まわし一番」を、登録なしでその場で遊べる。和紙の地に朱と筆文字の落ち着いた見た目。">
+<meta name="description" content="個人制作の和風ブラウザゲームの体験版を、登録なし・無料でその場で遊べます。">
+<meta property="og:title" content="和風ゲーム横丁|ブラウザで遊べる体験版"><meta property="og:description" content="登録なし・無料。押したらすぐ遊べる、個人制作の和風ゲーム集。"><meta property="og:type" content="website"><meta property="og:url" content="https://tsuriwa0.github.io/"><meta property="og:image" content="https://tsuriwa0.github.io/games/saga/ogp.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f7f1e3;--raised:#fffbf2;--line:#e3d7bf;--ink:#2b2b2b;--sub:#6b5f55;--shu:#e8452f;--shud:#c7341f;--ruri:#1e50a2}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:auto}a{color:var(--shud)}[hidden]{display:none!important}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.fude,h1,h2,h3{font-family:"Yuji Syuku","Yu Mincho",serif;font-weight:400;line-height:1.2;-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 24px;border:2px solid var(--ink);border-radius:10px;background:var(--shu);color:#fff;font:700 17px/1.3 "Zen Maru Gothic",sans-serif;text-decoration:none;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.go:hover{background:var(--shud)}.go:active{transform:translateY(3px);box-shadow:none}
+:focus-visible{outline:3px solid var(--ruri);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding-block:14px}.top .han{width:46px;height:46px;flex:none}
+.top a.nm{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.top b{font-size:26px}
+.top nav{margin-left:auto;display:flex;gap:20px}.top nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding-block:10px;white-space:nowrap}.top nav a:hover{color:var(--shud);text-decoration:underline}
+.lead{display:grid;gap:22px;padding-bottom:36px}.lead h1{font-size:clamp(28px,4.4vw,44px)}.lead h1{-webkit-text-stroke-width:1.8px}.lead h1 span{display:inline-block}.lead .in{margin-top:8px;color:var(--sub)}
+.star{display:grid;background:var(--raised);border:2px solid var(--ink);border-radius:12px;overflow:hidden}.star img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.star .tx{padding:20px;display:grid;gap:12px;align-content:center;justify-items:start}.star h2{font-size:32px}.star rt{font:700 13px/1 "Zen Maru Gothic",sans-serif;-webkit-text-stroke:0;color:var(--sub)}
+.memo{font-size:14px;line-height:1.6;color:var(--sub)}.act{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+@media(min-width:900px){.star{grid-template-columns:1.62fr 1fr}.star img{height:100%}.star .tx{padding:28px}.star h2{font-size:38px}}
+@media(max-width:520px){.top b{font-size:24px}.top nav{gap:14px}.top nav a{font-size:14px}.top nav a:first-child{display:none}}
+</style>
+<header class="w top"><a class="nm" href="#top"><img class="han" src="img/icon.svg" alt=""><b class="fude">和風ゲーム横丁</b></a><nav><a href="#games">ゲーム</a><a href="#kansou">感想</a><a href="#news">更新</a></nav></header>
+<main id="top">
+<section class="w lead">
+ <div><h1><span>ひと勝負、</span><span>遊んでいってください</span></h1><p class="in">個人で作っているゲームの体験版です。無料・登録なしで、押したらすぐ始まります。</p></div>
+ <article class="star"><img src="img/saga.webp" width="1200" height="630" alt="バトラーサガの看板絵。刀を振る剣士と仲間が、大きな龍に向かっていく">
+  <div class="tx"><h2><ruby>戦人<rt>バトラー</rt></ruby>・<ruby>嵯峨<rt>サガ</rt></ruby></h2><p>カードで戦うデッキ構築ゲームです。戦いの最中に、持っていなかった技を突然「閃く」ことがあります。</p>
+  <p class="memo">体験版は剣士と忍で、第一幕の主・大天狗まで。途中でやめても続きから遊べます。</p>
+  <div class="act"><a class="go" href="#saga">今すぐ遊ぶ</a></div></div></article>
+</section>
+
+<style>
+.obi{height:62px;background:url(img/karakusa.svg) center/auto 62px repeat-x;opacity:.5}
+.games{padding-block:36px 44px}.games h2,.half h2{font-size:30px}
+.row{display:grid;gap:22px;margin-top:20px}.row article{display:flex;flex-direction:column;background:var(--raised);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.row img{width:100%;aspect-ratio:4/3;object-fit:cover}.row .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;align-items:flex-start}.row h3{font-size:27px}.row .go{margin-top:auto}.row .memo{padding-bottom:6px}
+.also{margin-top:30px;border-top:1.5px solid var(--line)}.also li{list-style:none;border-bottom:1.5px solid var(--line)}.also a{display:grid;gap:0 20px;padding:14px 4px;color:inherit;text-decoration:none}.also b{color:var(--shud);font-size:17px}.also a:hover b{text-decoration:underline}
+@media(min-width:800px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.also a{grid-template-columns:13em 1fr}}
+</style>
+<div class="obi" aria-hidden="true"></div>
+<section class="w games" id="games"><h2>ほかの体験版</h2>
+ <div class="row">
+  <article><img src="img/kuzushi.webp" width="440" height="330" alt="崩し祭の画面。吊られた瓦の山の下を、妖怪の行列が進む"><div class="tx"><h3>崩し祭</h3><p>吊られた瓦の山を大砲で撃ち落とし、下を通る妖怪の行列にぶつけます。</p><p class="memo">体験版は1月から4月の祭りまで。スマホの縦画面向き。</p><a class="go" href="#kuzushi" aria-label="崩し祭を遊ぶ">遊ぶ</a></div></article>
+  <article><img src="img/keshi.webp" width="640" height="480" alt="魔改造消しバトの画面。机の上の消しゴムを、白い手袋の手がデコピンでねらう"><div class="tx"><h3>魔改造消しバト</h3><p>改造した消しゴムをデコピンで弾き、相手を机から落とします。</p><p class="memo">体験版は段位戦の8級まで。1台でふたり対戦もできます。</p><a class="go" href="#keshi" aria-label="魔改造消しバトを遊ぶ">遊ぶ</a></div></article>
+  <article><img src="img/mawashi.webp" width="800" height="600" alt="まわし一番の画面。ミキサー車とダンプの力士が土俵でぶつかる"><div class="tx"><h3>まわし一番</h3><p>はたらく車のパーツで力士を組み立てます。相撲は自動、勝敗は組み合わせ次第です。</p><p class="memo">体験版は2つ目の町まで。</p><a class="go" href="#mawashi" aria-label="まわし一番を遊ぶ">遊ぶ</a></div></article>
+ </div>
+ <ul class="also">
+  <li><a href="#holdem"><b>夜更かしホールデム</b><span>CPUと打って一手ずつ振り返る、ポーカーの練習場。お金は賭けません。</span></a></li>
+ </ul>
+</section>
+
+<style>
+.foot{background:var(--raised);border-top:2px solid var(--ink)}.half{display:grid;gap:36px;padding-block:40px}.half p{margin-top:12px}.half .go{margin-top:18px;background:var(--raised);color:var(--ink)}.half .go:hover{background:var(--line)}
+.half dl{margin-top:12px}.half dl div{display:grid;grid-template-columns:6.5em 1fr;padding:10px 0;border-bottom:1.5px solid var(--line)}.half dt{color:var(--sub)}
+.end{padding-block:0 32px;font-size:14px;color:var(--sub)}
+@media(min-width:800px){.half{grid-template-columns:1fr 1fr;gap:60px}}
+</style>
+<div class="foot"><div class="w half">
+ <section id="kansou"><h2>感想をください</h2><p>「ここが難しい」「ここでやめた」の一言が、次の直しに役立ちます。1分ほど、匿名で送れます。</p>
+ <a class="go" id="fm" href="https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform">感想を送る</a></section>
+ <section id="news"><h2>更新の記録</h2><dl>
+  <div><dt>2026年12月</dt><dd>和風ゲーム横丁を開きました。バトラーサガ、崩し祭、魔改造消しバト、まわし一番の体験版を置きました。</dd></div></dl></section>
+</div>
+<footer class="w end"><p>ゲームはどれも開発中で、内容は変わることがあります。遊んだ記録は、お使いのブラウザの中にだけ残ります。</p></footer></div>
+</main>
+
+<style>
+#play{position:fixed;inset:0;z-index:9;background:#241a1a;display:grid;grid-template-rows:auto 1fr}
+#play .bar{display:flex;align-items:center;gap:10px;background:var(--paper);border-bottom:2px solid var(--ink);padding:4px 10px}
+#play .bar a{color:var(--shud);font-weight:700;font-size:15px;padding:9px 8px;text-decoration:none}#play .bar button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--shud);font:700 15px "Zen Maru Gothic",sans-serif;cursor:pointer}#play .bar b{flex:1;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}#fr p{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+</style>
+<div id="play" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div class="bar"><button id="bk">横丁へ戻る</button><b id="pn"></b><a id="kf" target="_blank" rel="noopener">感想</a><button id="fs">全画面</button></div><div id="fr"></div></div>
+<script>
+{
+// ゲームを足すときは、ここに1行と、上の「体験版」に1枚足す
+const G={saga:'バトラーサガ',kuzushi:'崩し祭',keshi:'魔改造消しバト',mawashi:'まわし一番',holdem:'夜更かしホールデム'};
+const F='https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform?usp=pp_url&entry.2113937686=';
+const $=i=>document.getElementById(i),pl=$('play'),fr=$('fr');let from=null;
+function route(){const k=location.hash.slice(1),on=Object.hasOwn(G,k);
+ if(!on){if(!pl.hidden){pl.hidden=true;fr.replaceChildren();document.body.style.overflow='';document.title='和風ゲーム横丁';from?.focus()}return}
+ $('pn').textContent=G[k];$('kf').href=F+encodeURIComponent(k==='holdem'?'サイト全体':G[k]);document.title=G[k]+(k==='holdem'?'':' 体験版')+'|和風ゲーム横丁';const p=document.createElement('p');p.textContent='支度中…';
+ const f=document.createElement('iframe');f.title=G[k];f.allow='fullscreen; autoplay';f.src='games/'+k+'/index.html';f.onload=()=>f.focus();
+ fr.replaceChildren(p,f);pl.hidden=false;document.body.style.overflow='hidden';$('bk').focus()}
+document.querySelectorAll('.row .go,.star .go,.also a').forEach(a=>a.addEventListener('click',()=>{from=a}));
+$('bk').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();location.hash=location.hash==='#saga'?'top':'games'};
+if(!pl.requestFullscreen)$('fs').hidden=true;
+$('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen()).catch(()=>{$('fs').hidden=true})};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body></html>
