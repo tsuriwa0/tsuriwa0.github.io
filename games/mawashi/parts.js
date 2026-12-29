@@ -1,10 +1,12 @@
 // はたらく車の力士。+xを向いて立つ。部位ごとに作り、upd(s)で動きを付ける。sは再生中の状態。
 const PARTS=(()=>{
-const T=THREE,{mesh,mat,lathe,sph,cap,tex,eyes,belt,ramp,TAU,clamp,mix}=V.kit;
+const T=THREE,{mat,lathe,sph,cap,tex,eyes,belt,ramp,TAU,clamp,mix}=V.kit;
 let STEEL=0xc4ccd6,LAMP=0xfff2b0,WHITE=0xfaf4e6,LV=null;const DARK=0x34333d,RED=0xd23a2a,RUB=0x3a3942,ORG=0xf08a2c;
 const PAL=[{main:0xf2b62e,deep:0xc98a14,sub:RED},{main:0x35a394,deep:0x1f7468,sub:0xf4efe2}];
+// 面の種類。1塗装 2鉄 3ゴム
+const mesh=(g,m,...o)=>V.kit.mesh(g,typeof m==='number'?mat(m,{defines:{TOON:'',KURUMA:m===STEEL?2:m===DARK||m===RUB||m===0x4c4b57||m===0x4b4a55||m===0x4c4d5a?3:1}}):m,...o);
 const cyl=(a,b,h,n=26)=>new T.CylinderGeometry(a,b,h,n);
-function rbox(w,h,d,r=.05){const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,TAU);const b=Math.min(r,.03),g=new T.ExtrudeGeometry(s,{depth:d-b*2,bevelEnabled:true,bevelSize:b*.6,bevelThickness:b,bevelSegments:3,curveSegments:6});g.translate(0,0,-(d-b*2)/2);return g}
+function rbox(w,h,d,r=.05){const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,TAU);const b=Math.min(r,.03),g=new T.ExtrudeGeometry(s,{depth:d-b*2,bevelEnabled:true,bevelSize:b*.6,bevelThickness:b,bevelSegments:3,curveSegments:6});g.translate(0,0,-(d-b*2)/2);const n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([w/2,h/2,d/2],i*3);g.setAttribute('hx',new T.BufferAttribute(a,3));return g}
 const glow=c=>new T.MeshBasicMaterial({color:c});
 const G=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g};
 const axZ=m=>{m.rotation.x=Math.PI/2;return m},axX=m=>{m.rotation.z=Math.PI/2;return m};
