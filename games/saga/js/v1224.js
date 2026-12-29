@@ -73,6 +73,7 @@ function showDemoEnd(){
   openOv(`<div class="demoEnd"><h2>体験版はここまで</h2><div class="big">第一幕 踏破！</div>
     <p>${JOBS[j].name}で大天狗を討ち果たした。閃いた技 ${RUN.flashedRun.length}つ。</p>
     <p>製品版では、陰陽師・巫女の2職業、第二幕「山寺」と第三幕「魔城」、10段階の段位、最大4人の協力プレイが待っています。</p>
+    <p><b>${LANG === 'en' ? 'If the demo is well received, the full version is planned for Steam and other stores. Your feedback helps!' : '好評だったら、Steamなどで完全版を出す予定です。感想が後押しになります。'}</b></p>
     ${STORE_URL ? `<a class="btn" href="${STORE_URL}" target="_blank" rel="noopener">ウィッシュリストに入れる</a>` : ''}
     <button class="btn" id="deShare">📣 戦績を画像でシェア</button>${feedbackLink('体験版')}<button class="btn sub" id="deTitle">タイトルへ</button></div>`);
   const info = {win:true, job:j, dan:danLabel(j, danLv()) + '（体験版）', where:'第一幕', flashes:RUN.flashedRun.slice(), weak:weakSeenCount(), book:book.length};
@@ -118,6 +119,14 @@ function showAch(back){
     } catch(e){}
     return _er.apply(this, arguments); }; }
 { const _oo = openOv; openOv = function(html){ if (typeof html === 'string' && html.includes('完全粉砕ボーナス')) achUnlock('uchikowashi'); return _oo.apply(this, arguments); }; }
+
+/* ===== 横丁の「遊びの記録」へ知らせる ===== */
+function yk(...a){try{if(parent!==window)parent.postMessage({yk:a},location.origin)}catch(e){}}/* 横丁の「遊びの記録」へ知らせる */
+{ const _sr = startRun; startRun = function(){ const r = _sr.apply(this, arguments); yk('pt', 1, '旅に出た'); return r; }; }
+{ const _sb = startBattle; startBattle = function(){ const r = _sb.apply(this, arguments); if (S && S.rank === 'boss') yk('pt', 3, '主に挑んだ'); return r; }; }
+{ const _ab = afterBattle; afterBattle = function(){ yk('pt', 2, '1戦勝った'); return _ab.apply(this, arguments); }; }
+{ const _er = endRun; endRun = function(win){ try { if (!win) yk('lose', JOBS[curJob()].name + ' ' + floorLabel()); } catch(e){} return _er.apply(this, arguments); }; }
+{ const _de = showDemoEnd; showDemoEnd = function(){ yk('pt', 4, '主を倒した'); yk('end'); return _de.apply(this, arguments); }; }
 
 /* ===== 英語版（12/23）：設定の「言語」で切り替え。日本語以外の端末では最初から英語 ===== */
 var LANG = (() => { try { const v = JSON.parse(localStorage.getItem('bsd_lang')); if (v) return v; } catch(e){} try { return /^ja/i.test(navigator.language || 'ja') ? 'ja' : 'en'; } catch(e){ return 'ja'; } })();

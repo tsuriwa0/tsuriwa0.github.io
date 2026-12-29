@@ -814,7 +814,7 @@ function startBattle(si,tp,te,first){{const s=ST(),d=new Date(),k=d.getFullYear(
  te.forEach((m,i)=>pieces.push(piece(m,'e',D.x+D.w*(i+1)/(te.length+1),ey)));
  bossN=0;recStop(false);clearClip();turn=first;sel=pieces.find(p=>p.side===first);autoAim();setHitPos(0);state=isHuman(first)?'aim':(mode==='online'?'wait':'think');if(state==='think')setTimeout(enemyShoot,800);setCam();hud();teamUI();bossBar();tutMaybe();bossIntro()}
 function bossIntro(){const B=pieces.find(p=>p.boss);camFx=null;if(!B)return;if(!reduce)camFx={t:0,dur:2.5,B,k:'intro'};const ko=$('ko');ko.textContent=`${B.name}\n見参!`;ko.classList.remove('on');ko.classList.add('low');void ko.offsetWidth;ko.classList.add('on');setTimeout(()=>ko.classList.remove('low'),2600);setTimeout(()=>{try{boom();if(!reduce)shake=Math.max(shake,.3)}catch(e){}},450)}
-function newRun(){mode='solo';clock=0;run={stage:0,lives:3,team:myTeam('p')};startStage()}
+function newRun(){yk('pt',1,'対戦を始めた');mode='solo';clock=0;run={stage:0,lives:3,team:myTeam('p')};startStage()}
 /* ---------- 大将のデータ・イベント(登場ローテーション・難易度) ---------- */
 const BOSS_HP=120,BOSS_SI=STAGES.findIndex(s=>s.boss);
 const BOSSES={
@@ -853,7 +853,7 @@ function startStage(){if(run.ev){const V=run.ev,D=EVDIFF[V.diff],si=COOPQ[V.bt][
  if(STAGES[run.stage].mb){startBattle(run.stage,run.team,bossTeam(STAGES[run.stage].mb,0,0),'p');return}
  const s=STAGES[run.stage],en=s.en.map((k,i)=>{if(s.boss&&k==='jumbo')return bossMem('jumbo',0);const m=mem(k,(s.esk&&s.esk[i])||null);m.m*=1+run.stage*.06;if(!s.boss&&run.stage>=3&&i===0)m.skill=['giant','split','explode'][run.stage%3];return m});startBattle(run.stage,run.team,en,'p')}
 function teamOf(i,side){if(i===3)return myTeam(side);const c={},t=PRESETS[i].t.map(([k,s])=>{const m=mem(k,s);c[m.name]=(c[m.name]||0)+1;if(c[m.name]>1)m.name+='・弐';return m});const f=t.find(m=>TYPES[m.type].kind==='eraser');if(f&&MY[side]){f.name=MY[side].name;f.design=side}return t}
-function startDuo(){mode='duo';clock=0;duo.tp=teamOf(duo.ip,'p');duo.te=teamOf(duo.ie,'e');startBattle(duo.si,duo.tp,duo.te,duo.round%2?'e':'p');duo.round++}
+function startDuo(){yk('pt',1,'対戦を始めた');mode='duo';clock=0;duo.tp=teamOf(duo.ip,'p');duo.te=teamOf(duo.ie,'e');startBattle(duo.si,duo.tp,duo.te,duo.round%2?'e':'p');duo.round++}
 function previewStage(){st=STAGES[duo.si];buildStage();$('stDesc').textContent=`${st.n}:${st.d}`}
 function openDuoSetup(){mode=null;goMenuScene();previewStage();
  const chip=(id,i,on,html)=>`<button class="chip" data-g="${id}" data-i="${i}" aria-pressed="${on}">${html}</button>`;
@@ -1172,7 +1172,7 @@ function dailyStart(){initAudio();['ovTitle','ovMsg'].forEach(id=>$(id).classLis
 function odaiOK(){const o=run.daily;return o.k==='boss'||o.k==='fast'?bst.shots<=o.n:o.k==='double'?bst.maxKill>=2:o.k==='curve'?bst.curveKill:bst.lost===0}
 function odaiProg(){const o=run.daily;return o.k==='boss'||o.k==='fast'?`手数 ${bst.shots}/${o.n}`:o.k==='double'?`1手で最高${bst.maxKill}体`:o.k==='curve'?(bst.curveKill?'カーブで撃墜 済':'カーブで撃墜 まだ'):`落とされた ${bst.lost}体`}
 /* ---------- 勝ち負け・メッセージ・画面上の表示(HUD) ---------- */
-function win(){if(run.quick){state='reward';sfxWin();hud();setTimeout(()=>{msg('大将をたおした!',`タイム ${fmt(clock)}。${gotTxt()}`,'もう一度',()=>bossQuick(run.bt),'タイトルへ',goTitle);attachClip('ovMsg')},700);return}
+function win(){yk('pt',2,'1勝した');if(run.quick){state='reward';sfxWin();hud();setTimeout(()=>{msg('大将をたおした!',`タイム ${fmt(clock)}。${gotTxt()}`,'もう一度',()=>bossQuick(run.bt),'タイトルへ',goTitle);attachClip('ovMsg')},700);return}
  if(run.ev){const V=run.ev,D=EVDIFF[V.diff];state='reward';sfxWin();hud();
   if(V.stage<3){earnCoins(10);setTimeout(()=>{msg(`第${V.stage+1}面 突破!`,`${V.stage===2?'いよいよ大将戦!':'次は第'+(V.stage+2)+'面。'}${gotTxt()}`,'次へ',()=>{V.stage++;startStage()},'タイトルへ',goTitle);attachClip('ovMsg')},700);return}
   SV.evClear=SV.evClear||{};const first=!SV.evClear[V.bt+V.diff];if(first){SV.evClear[V.bt+V.diff]=1;SV.tickets=(SV.tickets||0)+1}earnCoins((first?60:30)+V.diff*20);saveSV();
@@ -1182,7 +1182,7 @@ function win(){if(run.quick){state='reward';sfxWin();hud();setTimeout(()=>{msg('
   else txt=`勝ったけど、お題はまだ(${odaiProg()})。`;
   hud();setTimeout(()=>{msg(ok?'お題達成!':'おしい!',`「${o.t}」${txt}${gotTxt()}`,ok?'イベントへ':'もう一度',ok?openEvent:dailyStart,ok?'もう一度':'タイトルへ',ok?dailyStart:goTitle);attachClip('ovMsg')},700);return}
  state='reward';sfxWin();saveBest(run.stage+1);earnCoins(run.stage===BOSS_SI?100:8);const gain=0;let bonus='';if(run.stage===BOSS_SI){DRAGON.forEach(gainPart);bonus='ごほうびに伝説の「ドラゴンセット」(竜の爪・竜のうろこ・竜の頭・竜の翼)を手に入れた!4つ全部を1機に付けると特殊スキル「竜の息吹」が使える'}saveSV();hud();setTimeout(()=>{if(run.stage===BOSS_SI){msg('天下一!',`全7関を制覇。タイム ${fmt(clock)}。${bonus}`,'もう一度',newRun,'タイトルへ',goTitle);attachClip('ovMsg')}else if(run.stage+1>=TR.road)trialEnd('2つの机を突破! 完成版では、谷に架かる定規の橋、消しカス砂漠、穴あき机と続き、最後にジャンボ消し大将が待っています。');else{showReward(gain);attachClip('ovReward')}},700)}
-function lose(){run.lives--;state='over';hud();setTimeout(()=>{if(run.lives<=0)msg(run.ev?'クエスト失敗…':run.daily?'お題失敗…':'机の下へ…',run.ev?`第${run.ev.stage+1}面でやられた。何度でも挑戦できる。${gotTxt()}`:run.daily?`「${run.daily.t}」何度でも挑戦できる。`:run.quick?'大将に押し出された…':`第${run.stage+1}関「${st.n}」でやられた。`,'最初から',run.ev?()=>evStart(run.ev.diff):run.daily?dailyStart:run.quick?()=>bossQuick(run.bt):newRun,'タイトルへ',goTitle);else msg('落とされた!',`のこりあと${run.lives}。同じ机にもう一度挑む。`,'再挑戦',startStage);attachClip('ovMsg')},700)}
+function lose(){yk('lose',run.stage!=null?'道中 '+(run.stage+1)+'つ目の机':'道中');run.lives--;state='over';hud();setTimeout(()=>{if(run.lives<=0)msg(run.ev?'クエスト失敗…':run.daily?'お題失敗…':'机の下へ…',run.ev?`第${run.ev.stage+1}面でやられた。何度でも挑戦できる。${gotTxt()}`:run.daily?`「${run.daily.t}」何度でも挑戦できる。`:run.quick?'大将に押し出された…':`第${run.stage+1}関「${st.n}」でやられた。`,'最初から',run.ev?()=>evStart(run.ev.diff):run.daily?dailyStart:run.quick?()=>bossQuick(run.bt):newRun,'タイトルへ',goTitle);else msg('落とされた!',`のこりあと${run.lives}。同じ机にもう一度挑む。`,'再挑戦',startStage);attachClip('ovMsg')},700)}
 function duoEnd(w){duo.score[w]++;state='over';sfxWin();hud();setTimeout(()=>{msg(`${sideName(w)}の勝ち!`,`朱 ${duo.score.p} − ${duo.score.e} 瑠璃(この1戦 ${fmt(clock)})`,'もう一戦',startDuo,'机とチームを選び直す',openDuoSetup);attachClip('ovMsg')},700)}
 function msg(t,p,b,fn,b2,fn2){clipHost=null;renderClip();$('mT').textContent=t;$('mP').textContent=p;$('mB').textContent=b;$('ovMsg').classList.add('on');$('mB').onclick=()=>{$('ovMsg').classList.remove('on');fn()};
  const x=$('mB2');x.style.display=b2?'':'none';if(b2){x.textContent=b2;x.onclick=()=>{$('ovMsg').classList.remove('on');fn2()}}}
@@ -1294,11 +1294,12 @@ const rk={tp:[],te:[],ai:0},aiStage=()=>mode==='rank'?rk.ai:mode==='online'?(net
 function cpuTeam(lv){const n=lv<3?2:3,t=[];for(let i=0;i<n;i++){const mc={body:rndOf(BODIES.filter(noLeg)),parts:{}},g=i===2?Math.min(1,Math.max(0,(lv-3)/4)):1;
  for(const s of SLOTS)if(Math.random()<(.12+lv*.065)*g){const rr=pickRar(lv);mc.parts[s]=rndOf(Object.keys(PT).filter(k=>PT[k].slot===s&&PT[k].r<=rr))}
  const m=machineMem(mc);m.m*=(.85+.15*g)*(1+Math.min(lv,8)*.015*g)*(1+Math.max(0,lv-9)*.04);t.push(m)}return dedupe(t)}
+function yk(...a){try{if(parent!==window)parent.postMessage({yk:a},location.origin)}catch(e){}}/* 横丁の「遊びの記録」へ知らせる */
 /* ---- 体験版 ---- 段位戦は8級を突破するまで、道中は2面、ガチャは3回、ふたり対戦の机は2つ */
 const TR={rank:3,road:2,gacha:3,desk:2};
-function trialEnd(p){msg('体験版はここまで',p,'感想を送る(1分・匿名)',()=>{window.open('https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform?usp=pp_url&entry.2113937686=%E9%AD%94%E6%94%B9%E9%80%A0%E6%B6%88%E3%81%97%E3%83%90%E3%83%88','_blank','noopener');goTitle()},'タイトルへ',goTitle)}
+function trialEnd(p){yk('end');msg('体験版はここまで',p+' 好評だったら、Steamなどで完全版を出す予定です。感想が後押しになります。','感想を送る(1分・匿名)',()=>{yk('fb');window.open('https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform?usp=pp_url&entry.2113937686=%E9%AD%94%E6%94%B9%E9%80%A0%E6%B6%88%E3%81%97%E3%83%90%E3%83%88','_blank','noopener');goTitle()},'タイトルへ',goTitle)}
 const TRT='8級を突破! 完成版では、名人までの段位、7体の大将、ドラゴンセットなどの伝説の部品が待っています。';
-function startRank(){if(SV.rank.lv>=TR.rank)return $('ovTitle').classList.remove('on'),$('ovGar').classList.remove('on'),trialEnd(TRT);initAudio();mode='rank';clock=0;['ovTitle','ovMsg','ovGar'].forEach(id=>$(id).classList.remove('on'));const lv=SV.rank.lv,pool=STAGES.map((s,i)=>i).filter(i=>lv>=9||!STAGES[i].boss);
+function startRank(){if(SV.rank.lv>=TR.rank)return $('ovTitle').classList.remove('on'),$('ovGar').classList.remove('on'),trialEnd(TRT);initAudio();yk('pt',1,'対戦を始めた');mode='rank';clock=0;['ovTitle','ovMsg','ovGar'].forEach(id=>$(id).classList.remove('on'));const lv=SV.rank.lv,pool=STAGES.map((s,i)=>i).filter(i=>lv>=9||!STAGES[i].boss);
  rk.tp=myTeam('p');rk.boss=SV.rank.stars===1;rk.ai=rk.boss?rankAIB(lv):rankAI(lv);rk.te=rk.boss?[rankBoss(lv)]:cpuTeam(lv);startBattle(rndOf(pool.filter(i=>!STAGES[i].boss)),rk.tp,rk.te,'p')}
 /* ランクアップ戦の大将: 級が低いうちは HPと重さを下げて、最初の昇級を壁にしない。名人に向けて本来の強さへ */
 function rankBoss(lv){const B=bossMem(RB_ORD[lv%RB_ORD.length],0);B.hp=B.mhp=Math.round(B.hp*(RB_HP0+lv*RB_HPS));B.m*=RB_M0+lv*RB_MS;return B}
@@ -1309,9 +1310,9 @@ const rankAIB=lv=>Math.min(2.5,rankAI(lv)*RB_AI);
 const rankAI=lv=>Math.min(6,lv<3?lv*.33:lv<=9?.5+(lv-3)*.4:3+(lv-9)*.75);
 function rankEnd(w){state='over';const R=SV.rank,lv=R.lv;
  if(w==='p'){sfxWin();earnCoins(rk.boss?40:15);R.wins++;R.stars++;let drop='',up='';
-  if(R.stars>=2&&R.lv<RANKS.length-1){R.lv++;R.stars=0;up=`ランクアップ!${RANKS[R.lv]}になった。`}saveSV();hud();
+  if(R.stars>=2&&R.lv<RANKS.length-1){R.lv++;R.stars=0;up=`ランクアップ!${RANKS[R.lv]}になった。`}saveSV();hud();yk('pt',2,'1勝した');if(R.lv)yk('pt',2+Math.min(3,R.lv),R.lv>=TR.rank?'8級を突破':RANKS[R.lv]+'になった');
   setTimeout(()=>{if(R.lv>=TR.rank)return trialEnd(TRT);msg('勝ち!',`${up||'あと'+(2-R.stars)+'勝でランクアップ。次は大将とのランクアップ戦!'}${gotTxt()}部品はガレージのガチャガチャで集めよう。`,'次の対戦',startRank,'ガレージへ',()=>openGarage('team'));attachClip('ovMsg')},700)}
- else{const keep=R.lv<=6;if(!keep)R.stars=Math.max(0,R.stars-1);saveSV();hud();setTimeout(()=>{msg('負け…',`${RANKS[R.lv]}のまま。${keep?'4級までは負けても星は減らない。':''}パーツを組み直してみよう`,'もう一度',startRank,'ガレージへ',()=>openGarage('team'));attachClip('ovMsg')},700)}}
+ else{yk('lose','段位戦 '+RANKS[R.lv]+(rk.boss?'の大将':''));const keep=R.lv<=6;if(!keep)R.stars=Math.max(0,R.stars-1);saveSV();hud();setTimeout(()=>{msg('負け…',`${RANKS[R.lv]}のまま。${keep?'4級までは負けても星は減らない。':''}パーツを組み直してみよう`,'もう一度',startRank,'ガレージへ',()=>openGarage('team'));attachClip('ovMsg')},700)}}
 $('bRank').onclick=()=>startRank();$('bGar').onclick=()=>openGarage('team');
 /* ---------- 分かれ道・購買部・休み時間 ---------- */
 const rndOf=a=>a[Math.random()*a.length|0];

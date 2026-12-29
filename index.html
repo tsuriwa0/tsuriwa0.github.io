@@ -33,7 +33,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 <header class="w top"><a class="nm" href="#top"><img class="han" src="img/icon.svg" alt=""><b class="fude">和風ゲーム横丁</b></a><nav><a href="#games">ゲーム</a><a href="#kansou">感想</a><a href="#news">更新</a></nav></header>
 <main id="top">
 <section class="w lead">
- <div><h1><span>ひと勝負、</span><span>遊んでいってください</span></h1><p class="in">個人で作っているゲームの体験版です。無料・登録なしで、押したらすぐ始まります。</p></div>
+ <div><h1><span>ひと勝負、</span><span>遊んでいってください</span></h1><p class="in">個人で作っているゲームの体験版です。無料・登録なしで、押したらすぐ始まります。好評だったゲームは、Steamなどで完全版を出す予定です。</p></div>
  <article class="star"><img src="img/saga.webp" width="1200" height="630" alt="バトラーサガの看板絵。刀を振る剣士と仲間が、大きな龍に向かっていく">
   <div class="tx"><h2><ruby>戦人<rt>バトラー</rt></ruby>・<ruby>嵯峨<rt>サガ</rt></ruby></h2><p>カードで戦うデッキ構築ゲームです。戦いの最中に、持っていなかった技を突然「閃く」ことがあります。</p>
   <p class="memo">体験版は剣士と忍で、第一幕の主・大天狗まで。途中でやめても続きから遊べます。</p>
@@ -67,12 +67,12 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 @media(min-width:800px){.half{grid-template-columns:1fr 1fr;gap:60px}}
 </style>
 <div class="foot"><div class="w half">
- <section id="kansou"><h2>感想をください</h2><p>「ここが難しい」「ここでやめた」の一言が、次の直しに役立ちます。1分ほど、匿名で送れます。</p>
+ <section id="kansou"><h2>感想をください</h2><p>「ここが難しい」「ここでやめた」の一言が、次の直しに役立ちます。好評だったゲームは、Steamなどで完全版を出す予定です。1分ほど、匿名で送れます。</p>
  <a class="go" id="fm" href="https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform">感想を送る</a></section>
  <section id="news"><h2>更新の記録</h2><dl>
   <div><dt>2026年12月</dt><dd>和風ゲーム横丁を開きました。バトラーサガ、崩し祭、魔改造消しバト、まわし一番の体験版を置きました。</dd></div></dl></section>
 </div>
-<footer class="w end"><p>ゲームはどれも開発中で、内容は変わることがあります。遊んだ記録は、お使いのブラウザの中にだけ残ります。</p></footer></div>
+<footer class="w end"><p>ゲームはどれも開発中で、内容は変わることがあります。セーブデータは、お使いのブラウザの中にだけ残ります。</p><p>ゲームを良くするため、どこまで遊ばれたかを名前なしで集めています。<a href="kiroku.html">内容と止め方</a></p></footer></div>
 </main>
 
 <style>
@@ -82,6 +82,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 #fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}#fr p{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
 </style>
 <div id="play" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div class="bar"><button id="bk">横丁へ戻る</button><b id="pn"></b><a id="kf" target="_blank" rel="noopener">感想</a><button id="fs">全画面</button></div><div id="fr"></div></div>
+<script src="kiroku.js"></script>
 <script>
 {
 // ゲームを足すときは、ここに1行と、上の「体験版」に1枚足す
@@ -89,11 +90,12 @@ const G={saga:'バトラーサガ',kuzushi:'崩し祭',keshi:'魔改造消しバ
 const F='https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform?usp=pp_url&entry.2113937686=';
 const $=i=>document.getElementById(i),pl=$('play'),fr=$('fr');let from=null;
 function route(){const k=location.hash.slice(1),on=Object.hasOwn(G,k);
- if(!on){if(!pl.hidden){pl.hidden=true;fr.replaceChildren();document.body.style.overflow='';document.title='和風ゲーム横丁';from?.focus()}return}
+ if(!on){window.kiroku?.close();if(!pl.hidden){pl.hidden=true;fr.replaceChildren();document.body.style.overflow='';document.title='和風ゲーム横丁';from?.focus()}return}
  $('pn').textContent=G[k];$('kf').href=F+encodeURIComponent(k==='holdem'?'サイト全体':G[k]);document.title=G[k]+(k==='holdem'?'':' 体験版')+'|和風ゲーム横丁';const p=document.createElement('p');p.textContent='支度中…';
- const f=document.createElement('iframe');f.title=G[k];f.allow='fullscreen; autoplay';f.src='games/'+k+'/index.html';f.onload=()=>f.focus();
+ const f=document.createElement('iframe');f.title=G[k];f.allow='fullscreen; autoplay';f.src='games/'+k+'/index.html';f.onload=()=>f.focus();window.kiroku?.open(k,f);
  fr.replaceChildren(p,f);pl.hidden=false;document.body.style.overflow='hidden';$('bk').focus()}
 document.querySelectorAll('.row .go,.star .go,.also a').forEach(a=>a.addEventListener('click',()=>{from=a}));
+$('kf').onclick=$('fm').onclick=()=>{window.kiroku?.form()};
 $('bk').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();location.hash=location.hash==='#saga'?'top':'games'};
 if(!pl.requestFullscreen)$('fs').hidden=true;
 $('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen()).catch(()=>{$('fs').hidden=true})};

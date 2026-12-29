@@ -1401,7 +1401,8 @@ function nextHand(){
   deal();
 }
 /* ---- 共通 ---- */
-function track(n,p){try{window.gtag&&gtag('event',n,p||{})}catch(e){}}
+function yk(...a){try{if(parent!==window)parent.postMessage({yk:a},location.origin)}catch(e){}}/* 横丁の「遊びの記録」へ知らせる */
+let ykN=0;function track(n){if(n!=='hand_play')return;ykN++;if([1,10,30,100].includes(ykN))yk('pt',[1,10,30,100].indexOf(ykN)+1,ykN+'ハンド打った')}
 function today(off=0){const d=new Date(Date.now()-off*864e5);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function day(){const k=today();return stats.days[k]||(stats.days[k]={d:0,good:0,hands:0,won:0,q:0,qok:0})}
 function toast(t){$('#status').textContent=t}

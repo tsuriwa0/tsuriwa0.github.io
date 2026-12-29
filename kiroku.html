@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遊びの記録について|和風ゲーム横丁</title><link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b2b2b;--shud:#c7341f}*{box-sizing:border-box}
+body{margin:0;background:#f7f1e3;color:var(--ink);font:500 16px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}main{max-width:680px;margin:auto;padding:28px 20px 60px}
+h1,h2{font-family:"Yuji Syuku","Yu Mincho",serif;font-weight:400;line-height:1.3;-webkit-text-stroke:1px currentColor}h1{font-size:32px;margin:14px 0}h2{font-size:23px;margin:32px 0 6px}p{margin:8px 0}ul{margin:8px 0;padding-left:1.3em}a{color:var(--shud)}
+.sw{background:#fffbf2;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:12px}button{min-height:48px;padding:4px 22px;border:2px solid var(--ink);border-radius:10px;background:#fffbf2;color:var(--ink);font:700 16px "Zen Maru Gothic",sans-serif;box-shadow:0 3px 0 var(--ink);cursor:pointer}:focus-visible{outline:3px solid #1e50a2;outline-offset:3px}
+</style></head><body><main>
+<a href="./">横丁へ戻る</a>
+<h1>遊びの記録について</h1>
+<p>どのゲームがどこまで遊ばれたかを知り、ゲームを直すために、次の内容を開発者(つりわ)のGoogleフォームへ自動で送り、Googleスプレッドシートに保存しています。</p>
+<h2>送るもの</h2><ul>
+<li>送った日時</li><li>開いたゲーム、遊んだ時間、進んだ所、負けた回数と場所</li><li>感想のボタンを押したかどうか</li>
+<li>初めてか2回目以降か、スマホかPCか、どのサイトから来たか</li><li>タブを閉じると消える、使い捨ての番号(同じ来訪をまとめるため)</li></ul>
+<h2>送らないもの</h2><ul><li>名前、メールアドレス、位置情報</li><li>ゲームの中で入力した文字</li></ul>
+<p>記録に、本人を特定するための情報は入れていません。ただし、送信にはGoogleのサービスを使うため、IPアドレスなどの通信の情報はGoogleに届きます(<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>)。広告には使いません。</p>
+<h2>記録を止める</h2><div class="sw"><p id="s" role="status" style="margin-top:0"></p><button id="b"></button></div>
+<p>止めても、ゲームはこれまでどおり遊べます。設定はこのブラウザにだけ保存されます。</p>
+<h2>ゲームの成績や続き</h2><p>セーブデータは、お使いのブラウザの中にだけ残ります。</p>
+<h2>問い合わせ</h2><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform" target="_blank" rel="noopener">感想フォーム</a>から送ってください。</p><p>2026年12月29日</p>
+<script>
+const g=()=>{try{return localStorage.getItem('yk-off')==='1'}catch(e){return false}},gpc=navigator.globalPrivacyControl===true;
+function d(){const o=g()||gpc;s.textContent=gpc?'お使いのブラウザの設定に合わせて、記録を止めています。':o?'このブラウザでは、記録を止めています。':'このブラウザでは、記録を送っています。';b.textContent=o?'記録を再開する':'記録を止める';b.hidden=gpc}
+b.onclick=()=>{try{if(g())localStorage.removeItem('yk-off');else{localStorage.setItem('yk-off','1');localStorage.removeItem('yk-v');sessionStorage.removeItem('yk-s')}}catch(e){}d()};d();
+</script></main></body></html>
