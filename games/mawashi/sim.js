@@ -3,9 +3,9 @@
 const P={
  legs:{
   cat:{m:40,F:373.34662,v:1.25,grip:0.89358,edge:1.15,stab:1.15,turn:0.62},
-  tire:{m:28,F:512.62322,v:2.9,grip:0.92,edge:1.05233,stab:0.95,turn:0.38},
-  leg:{m:36,F:271.71941,v:1.2,grip:1.05,edge:1.1,stab:0.61029,turn:0.6,hold:1.80778},
-  spring:{m:24,F:604.76066,v:1.9,grip:0.69722,edge:0.96895,stab:0.69941,turn:0.3,edge2:1},
+  tire:{m:28,F:548.4869,v:2.9,grip:0.92,edge:1.05233,stab:0.95,turn:0.38},
+  leg:{m:36,F:247.12759,v:1.2,grip:1.05,edge:1.1,stab:0.61029,turn:0.6,hold:1.80778},
+  spring:{m:24,F:751.37341,v:1.9,grip:0.69722,edge:0.96895,stab:0.69941,turn:0.3,edge2:1},
   roller:{m:44,F:377.1793,v:1.15,grip:0.95,edge:1.05,stab:1.0825,turn:0.7,J:88.33259,ln:0.93925,surge:0.45,per:1.5271,rise:0.55,miss:1.5}},
  body:{
   dump:{m:116.97062,r:0.52,stab:0.72472,slow:0.86},
@@ -14,22 +14,21 @@ const P={
   lift:{m:70,r:0.44,stab:1.05,press:1.53045,weak:0.81637,wob:0.50836},
   trailer:{m:78,r:0.5,stab:1.24122,need:0.30194,cd:1.6,soak:0.38529,swing:2.16905,push:0.87768,weak:0.8}},
  hand:{
-  crane:{reach:0.75,time:2.10608,dur:0.88697,cap:135,thr:0.6594,spin:0.39513,cd:3.72268},
-  grab:{reach:0.32,time:0.31821,dur:2.45931,cd:1.3,push:0.90765},
+  crane:{reach:0.75,time:2.10608,dur:0.88697,cap:135,thr:0.74847,spin:0.39513,cd:3.72268},
+  grab:{reach:0.32,time:0.31821,dur:2.45931,cd:1.3,push:1.15354},
   fork:{reach:0.22,time:1.39829,dur:1.02111,cap:142,drop:0.74221,cd:1.7},
-  pile:{J:42.45581,ln:1.28388,cd:0.34},
+  pile:{J:33.89697,ln:1.28388,cd:0.34},
   ladder:{room:1.14977,time:0.3,dur:1.3,cd:0.72932,hold:2.44892,J:329.58036,ln:2.03974,idle:0.89786}},
  head:{
   shovel:{cd:2.41971,cap:125,vy:2.59921,ln:2.21409,push:0.5},
-  ball:{per:1.35,J:190.11363,ln:2.41484,miss:0.51317},
-  tug:{raise:2.83111,weaken:1.37482},
-  bump:{take:0.20638,back:0.4455},
-  siren:{reach:1.1,dur:0.55,cd:2.1,J:650,ln:2.15,near:0.6,back:0.3,lock:1.15}},
- maw:{
-  seme:{F:0.62037,v:1.25,grip:1,bias:0.17823,trick:1},
-  machi:{F:0.8977,v:0.6,grip:1.74126,bias:0,trick:1,ret:1},
-  kuse:{F:1.29066,v:1.05,grip:1,bias:0.04,trick:1.3,inashi:2.28691}},
+  ball:{per:1.35,J:165.71643,ln:2.41484,miss:0.51317},
+  tug:{raise:2.56211,weaken:1.37482},
+  bump:{take:0.14859,back:0.4455},
+  siren:{reach:1.1,dur:0.55,cd:2.1,J:794.16533,ln:2.15,near:0.6,back:0.3,lock:1.15}},
+ maw:{seme:{F:.8,v:1.05,grip:1,bias:.09,trick:1.3}},
  damp:314.27809,stab:5.98193,wdamp:3.47641,fall:0.7781,landFall:0.54937,clash:0.39523,clashMax:58.28661,clashLean:0.59888,spinGuard:0.61529,lowGuard:0.85605,plantGuard:0.55288,late:0.09028,taw:{lim:1.31306,lean:0.60184,dur:0.4315,up:1.05846,over:2.39456,hold:4.11209},ut:{room:0.31724,lean:0.17117,push:0.44746,pow:5.39659,self:2.13885},topple:6.83531,drag:0.9833};
+// まわしは色違いだけ。どの色も同じ数値を使う
+P.maw.machi=P.maw.kuse=P.maw.seme;
 const TAU_=Math.PI*2;
 const LAY=1.45,CLOSE=.2,RING=2.3,DT=1/60,TEND=22;
 const SL=['legs','body','hand','head','maw'],OPT={legs:['cat','tire','leg','spring','roller'],body:['dump','mixer','tank','lift','trailer'],hand:['crane','grab','fork','pile','ladder'],head:['shovel','ball','tug','bump','siren'],maw:['seme','machi','kuse']};
@@ -109,10 +108,8 @@ function startSim(A,B,p,rec,ctl,q_=CTL){const C=ctl,Z=q_,RD=p.dy||DOHYO.n,RING=R
     if(a.foT>0){a.foT-=DT;const u=1.25-a.foT;a.fold=u<.35?u/.35:u<.7?1:Math.max(0,1-(u-.7)/.55);if(a.air||a.by){a.foT=0}else if(!a.sw&&u>=.33){a.sw=1;if(gap<.45&&!o.air&&!o.by){const g=(o.plant>.9?.6:1)*(100/o.m)**.5*(o.fold>.3?1.3:1);o.w-=d*O.swing*g;o.v-=d*O.push*g;o.spin>.5&&(a.w-=d*.4);act(j,'body','tail',O.swing*g*1.3);E('tail',j,'body',{g})}}}else a.fold=Math.max(0,a.fold-DT*4)}
    // 牽引車:下にもぐって起こす
    if(a.low&&gap<.28&&face&&free&&!o.air&&!o.by&&o.ext<.6){o.w+=d*p.head.tug.raise*DT*(o.plant>.9?.6:1);if(C&&a.wind<=0)a.st-=a.ED.use*DT;o.acts.push({slot:'head',type:'under',w:p.head.tug.raise*DT*1.1,t});if(!a.un){a.un=1;E('under',j,'head')}}
-   // 不整地車:土俵際、または曲者なら立合いで跳び越す
-   if(b.legs==='spring'&&free&&a.cdL<=0&&a.leapN<2&&!s[1-j].air){const land=o.x+d*(o.r+a.r+.45),edge=RING+d*a.x<p.legs.spring.edge;const early=a.leapN===0&&gap<.5&&(b.maw==='kuse'||b.maw==='machi'&&o.v*-d>1.5);if((edge||early)&&Math.abs(land)<RING-.12&&face&&gap<1){a.leapN++;a.cdL=2.6;a.air=true;a.vy=4.5;a.v=(land-a.x)/.92;a.leap=true;release(a);E('leap',j,'legs');a.jump=t;if(o.ext>.55){a.v=-d*.9;a.w-=d*2.2;a.vy=2.4;act(1-j,'body','block',2.4);E('block',1-j,'body')}return}}
-   // 曲者:引いて泳がせる
-   if(a.Q.inashi&&free&&a.cdI<=0&&gap<.2&&!a.hold&&RING+d*a.x>.85&&t-meetT>.7){a.cdI=3.1;a.v=-d*1.9;const g=p.maw.kuse.inashi*(F[1-j]?1:.3)*(o.L.F*o.Q.F/330)*(o.plant>.9?.3:1);o.w-=d*g;o.v-=d*.55*g;act(j,'maw','inashi',g*1.5);E('inashi',j,'maw');a.stun=.28}
+   // 不整地車:土俵際、または相手が突っ込んできた立合いで跳び越す
+   if(b.legs==='spring'&&free&&a.cdL<=0&&a.leapN<2&&!s[1-j].air){const land=o.x+d*(o.r+a.r+.45),edge=RING+d*a.x<p.legs.spring.edge;const early=a.leapN===0&&gap<.5&&o.v*-d>1.5;if((edge||early)&&Math.abs(land)<RING-.12&&face&&gap<1){a.leapN++;a.cdL=2.6;a.air=true;a.vy=4.5;a.v=(land-a.x)/.92;a.leap=true;release(a);E('leap',j,'legs');a.jump=t;if(o.ext>.55){a.v=-d*.9;a.w-=d*2.2;a.vy=2.4;act(1-j,'body','block',2.4);E('block',1-j,'body')}return}}
    const pinned=o.hold&&o.b.hand==='grab';
    // 手
    const H=a.H,hd=b.hand;if(a.jet>0)a.cdH=Math.max(a.cdH,p.head.siren.lock);
@@ -165,8 +162,8 @@ function startSim(A,B,p,rec,ctl,q_=CTL){const C=ctl,Z=q_,RD=p.dy||DOHYO.n,RING=R
   // 見た目と実況のための合図。計算の状態は変えない
   if(rec&&met&&!res&&t-meetT>.45&&!sep)s.forEach((a,j)=>{const o=s[1-j],d=j?-dir:dir,b=a.b,k=a.cue??={},near=gap<.18&&!a.air&&!o.air&&!a.by&&!a.dn,fw=a.v*d;const cue=(n,ok,need,slot,cd,o2)=>{k[n]=ok?(k[n]||0)+DT:0;if(k[n]>need&&!(t<k[n+'t'])&&!(t<k.next)){k.next=t+1;k[n+'t']=t+cd;k[n]=0;E(n,j,slot,o2)}};
    if(b.body==='dump')cue('omoi',near&&F[1-j]>120&&fw>-.35&&fw<.2,.16,'body',3.4);
-   if(b.maw==='seme')cue('deru',near&&fw>.16&&F[j]>90,.12,'maw',3.2);
-   if(b.maw==='machi')cue('taeru',near&&F[1-j]>120&&fw>-.22&&fw<.12,.22,'maw',3.6);
+   cue('deru',near&&fw>.16&&F[j]>90,.12,'legs',3.2);
+   cue('taeru',near&&F[1-j]>120&&fw>-.22&&fw<.12,.22,'legs',3.6);
    if(RD.grip)cue('suberu',!a.air&&!a.by&&!a.dn&&fw<-.75,.08,'legs',2.6)});
   // 倒れはじめと、土がついた瞬間
   s.forEach((a,j)=>{if(!a.dn&&!a.by&&!(a.air&&a.y>.1)&&Math.abs(a.a)>p.fall){a.dn=Math.sign(a.a);a.dnT=t;a.dnHold=!!s[1-j].hold;const o=s[1-j];if(!o.dn&&!o.air&&gap<.14&&!sepY(s))o.w+=a.dn*p.drag*(a.hold||a.dnHold?1.7:1)*(100/o.m)**.5*(o.plant>.9?.6:1);if(a.hold){a.hold=null;o.by=null}E('tip',j,'x')}
@@ -211,13 +208,13 @@ const ENG={legs:{cat:{rise:.78,fall:.85,fuel:.72,burst:0,dig:.55,mid:.1},tire:{r
  body:{dump:{max:135,rec:.7,dig:.25},mixer:{max:92,rec:1.6,chain:.12},tank:{max:108,rec:1,mid:.35},lift:{max:92,rec:1.25,burst:.2,chain:.05},trailer:{max:108,rec:.9,fold:14,chain:.1}},
  hand:{crane:{fp:0.54,hold:9,use:0,fin:8,chain:.14},grab:{fp:0.6,hold:7,use:0,fin:7,chain:.06},fork:{fp:0.92,hold:6,use:0,fin:8,mid:.15},pile:{fp:1.536,hold:0,use:1.1,fin:9,burst:.2},ladder:{fp:1.133,hold:0,use:5,fin:7,dig:.2}},
  head:{shovel:{use:7},ball:{use:4,chain:.1},tug:{use:2,dig:.1},bump:{use:0,back:3,guard:.35,mid:.15},siren:{use:3,burst:.1}},
- maw:{seme:{fuel:1.08,rec:.85,burst:.15},machi:{rec:1.2,dig:.2},kuse:{gain:10,chain:.2,win:.25}}};
+ maw:{seme:{},machi:{},kuse:{}}};
 const traits=b=>{const g=k=>SL.reduce((a,s)=>a+(ENG[s][b[s]][k]||0),0);return{burst:g('burst')*CTL.kB,dig:g('dig')*CTL.kD,mid:Math.min(.8,g('mid')*CTL.kM),chain:.7+g('chain')*CTL.kC,win:1+g('win')}};
 // 型の目安[瞬発,耐久,ミッド,コンボ]
-const KATA=['瞬発','耐久','ミッド','コンボ'],KT={cat:[0,3,1,0],tire:[3,0,0,1],leg:[0,3,0,1],spring:[3,0,0,1],roller:[1,1,2,0],dump:[0,3,0,0],mixer:[0,0,0,3],tank:[0,0,3,0],lift:[2,0,0,1],trailer:[0,1,1,2],crane:[0,0,0,3],grab:[0,1,1,1],fork:[0,0,3,0],pile:[3,0,0,0],ladder:[0,3,0,0],shovel:[1,0,2,0],ball:[1,0,0,2],tug:[0,2,0,0],bump:[0,0,2,1],siren:[1,1,0,1],seme:[3,0,0,0],machi:[0,3,0,0],kuse:[0,0,0,3]};
+const KATA=['瞬発','耐久','ミッド','コンボ'],KT={cat:[0,3,1,0],tire:[3,0,0,1],leg:[0,3,0,1],spring:[3,0,0,1],roller:[1,1,2,0],dump:[0,3,0,0],mixer:[0,0,0,3],tank:[0,0,3,0],lift:[2,0,0,1],trailer:[0,1,1,2],crane:[0,0,0,3],grab:[0,1,1,1],fork:[0,0,3,0],pile:[3,0,0,0],ladder:[0,3,0,0],shovel:[1,0,2,0],ball:[1,0,0,2],tug:[0,2,0,0],bump:[0,0,2,1],siren:[1,1,0,1],seme:[0,0,0,0],machi:[0,0,0,0],kuse:[0,0,0,0]};
 const kata=b=>{const v=[0,1,2,3].map(i=>SL.reduce((a,k)=>a+KT[b[k]][i],0)),o=[0,1,2,3].sort((x,y)=>v[y]-v[x]);return{v,main:o[0],sub:v[o[0]]-v[o[1]]<=1&&v[o[1]]>=3?o[1]:-1}};
-// 操作つきの取組だけで使う強さ。まわしの押す力は名前どおり攻め>曲者>待ち。残りは見るだけの数値Pに倍率を掛ける
-const PMB=c=>{c.maw.seme.F=1.22;c.maw.kuse.F=.98;c.maw.machi.F=.86;for(const k in c.maw)c.maw[k].st=1;c.maw.seme.st=.85;c.maw.machi.st=1.15};
-const PMX={"legs.cat.F":0.918,"legs.cat.stab":0.934,"legs.cat.grip":0.942,"legs.tire.F":1.21,"legs.tire.stab":1.37,"legs.tire.grip":1.232,"legs.leg.F":1.031,"legs.leg.stab":1.06,"legs.leg.hold":1.06,"legs.spring.F":1.156,"legs.spring.stab":1.929,"legs.spring.grip":1.209,"legs.roller.F":0.988,"legs.roller.stab":0.98,"legs.roller.J":0.967,"body.dump.stab":1.121,"body.mixer.stab":1.251,"body.mixer.twist":1.187,"body.tank.stab":1,"body.tank.sway":1.001,"body.lift.stab":1.899,"body.lift.press":2.016,"body.lift.weak":0.509,"body.trailer.stab":1.038,"body.trailer.swing":1.043,"body.trailer.push":1.035,"hand.crane.thr":0.926,"hand.crane.time":1.099,"hand.grab.dur":1.602,"hand.grab.push":1.436,"hand.grab.time":0.696,"hand.fork.drop":0.621,"hand.fork.time":1.554,"hand.pile.J":1.815,"hand.pile.ln":1.487,"hand.ladder.J":1.778,"hand.ladder.hold":1.635,"hand.ladder.cd":0.625,"head.shovel.ln":1.688,"head.shovel.vy":1.242,"head.shovel.cd":0.639,"head.ball.J":1.898,"head.ball.ln":1.395,"head.ball.miss":0.716,"head.tug.raise":1.434,"head.tug.weaken":0.816,"head.bump.back":0.562,"head.bump.take":1.705,"maw.seme.st":1.267,"maw.machi.st":1.188,"maw.kuse.st":1.398,"maw.kuse.inashi":1.189};
+// 操作つきの取組だけで使う強さ。まわしは差をつけない。残りは見るだけの数値Pに倍率を掛ける
+const PMB=c=>{for(const k in c.maw)c.maw[k]={...c.maw[k],F:1.02,st:1}};
+const PMX={"legs.cat.F":0.918,"legs.cat.stab":0.934,"legs.cat.grip":0.942,"legs.tire.F":1.21,"legs.tire.stab":1.37,"legs.tire.grip":1.232,"legs.leg.F":1.031,"legs.leg.stab":1.06,"legs.leg.hold":1.06,"legs.spring.F":1.156,"legs.spring.stab":1.929,"legs.spring.grip":1.209,"legs.roller.F":0.988,"legs.roller.stab":0.98,"legs.roller.J":0.967,"body.dump.stab":1.121,"body.mixer.stab":1.251,"body.mixer.twist":1.187,"body.tank.stab":1,"body.tank.sway":1.001,"body.lift.stab":1.899,"body.lift.press":2.016,"body.lift.weak":0.509,"body.trailer.stab":1.038,"body.trailer.swing":1.043,"body.trailer.push":1.035,"hand.crane.thr":0.926,"hand.crane.time":1.099,"hand.grab.dur":1.602,"hand.grab.push":1.436,"hand.grab.time":0.696,"hand.fork.drop":0.621,"hand.fork.time":1.554,"hand.pile.J":1.815,"hand.pile.ln":1.487,"hand.ladder.J":1.778,"hand.ladder.hold":1.635,"hand.ladder.cd":0.625,"head.shovel.ln":1.688,"head.shovel.vy":1.242,"head.shovel.cd":0.639,"head.ball.J":1.898,"head.ball.ln":1.395,"head.ball.miss":0.716,"head.tug.raise":1.434,"head.tug.weaken":0.816,"head.bump.back":0.562,"head.bump.take":1.705};
 const PM=(()=>{const c=JSON.parse(JSON.stringify(P));PMB(c);for(const k in PMX){const q=k.split('.');const l=q.pop();const o=q.reduce((a,b)=>a[b],c);o[l]*=PMX[k]}return c})();
 if(typeof module!=='undefined')module.exports={P,PM,PMB,simulate,startSim,makeCpu,ENG,CTL,STYLES,ALL,SL,OPT,keyOf,traits,kata,KATA,KT,DOHYO,onDohyo};
