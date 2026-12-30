@@ -49,12 +49,24 @@ const toon=function(s){s.uniforms.uPr=PR;s.uniforms.uFoc=FOC;
  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 #ifdef KURUMA
 varying vec3 vLp;varying vec3 vLn;varying vec3 vHx;varying float vWy;attribute vec3 hx;
+#if KURUMA==9
+attribute vec3 alp;attribute vec3 aln;attribute float aty;varying float vTy;
+#endif
 #endif
 #ifdef KESHIKI
 varying vec3 vKp;varying vec3 vKn;varying float vKw;
 #endif`).replace('#include <begin_vertex>',`#include <begin_vertex>
 #ifdef KURUMA
-vLp=position;vLn=normal;vHx=hx;vWy=(modelMatrix*vec4(position,1.)).y;
+#if KURUMA==9
+vLp=alp;vLn=aln;vTy=aty;
+#else
+vLp=position;vLn=normal;
+#endif
+vHx=hx;{vec4 wq=vec4(position,1.);
+#ifdef USE_INSTANCING
+wq=instanceMatrix*wq;
+#endif
+vWy=(modelMatrix*wq).y;}
 #endif
 #ifdef KESHIKI
 vKp=position;vKn=normal;vKw=(modelMatrix*vec4(position,1.)).y;
@@ -63,6 +75,9 @@ vKp=position;vKn=normal;vKw=(modelMatrix*vec4(position,1.)).y;
 ${PRINT}
 #ifdef KURUMA
 varying vec3 vLp;varying vec3 vLn;varying vec3 vHx;varying float vWy;
+#if KURUMA==9
+varying float vTy;
+#endif
 float h3(vec3 p){p=fract(p*.3183+vec3(.1,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 #endif
@@ -71,8 +86,13 @@ ${KES}`).replace('#include <opaque_fragment>',`
 outgoingLight=keshiki(outgoingLight,vKp,normalize(vKn),vViewPosition.z);
 #endif
 #ifdef KURUMA
-{vec3 N=normalize(normal),V2=normalize(vViewPosition);float nz=n3(vLp*vec3(7.,11.,7.)),fz=n3(vLp*31.);
-#if KURUMA==1
+#if KURUMA==9
+int kty=int(vTy+.5);
+#else
+const int kty=KURUMA;
+#endif
+if(kty>0){vec3 N=normalize(normal),V2=normalize(vViewPosition);float nz=n3(vLp*vec3(7.,11.,7.)),fz=n3(vLp*31.);
+if(kty==1){
  // 塗装の面。角に鋲、ふちに溝、角ははげて明るい
  if(vHx.x>.03){vec3 a=abs(vLn),q=abs(vLp);vec2 uv,h;if(a.x>a.y&&a.x>a.z){uv=q.yz;h=vHx.yz;}else if(a.y>a.z){uv=q.xz;h=vHx.xz;}else{uv=q.xy;h=vHx.xy;}
   vec2 e=h-uv;float m=min(e.x,e.y),w=fwidth(m)+.0012;
@@ -82,13 +102,12 @@ outgoingLight=keshiki(outgoingLight,vKp,normalize(vKn),vViewPosition.z);
   float wear=smoothstep(.02,.0,m)*smoothstep(.42,.62,nz);outgoingLight=mix(outgoingLight,outgoingLight*.55+vec3(.42,.40,.38),wear*.55);}
  outgoingLight*=1.-.13*smoothstep(.62,.7,nz)*smoothstep(.45,.6,fz);
  float hl=dot(N,normalize(vec3(-.35,.8,.55)+V2));outgoingLight+=vec3(1.,.97,.9)*.20*smoothstep(.945,.955,hl);
-#elif KURUMA==2
+}else if(kty==2){
  // 鉄。横に走る明るい帯
  float y=N.y+.06*(nz-.5);outgoingLight*=mix(.66,1.12,smoothstep(-.28,-.2,y));outgoingLight+=vec3(.9,.96,1.)*.34*smoothstep(.34,.38,y)*(1.-smoothstep(.62,.66,y));outgoingLight*=.94+.1*fz;
-#else
+}else{
  // ゴムと黒い鉄
- outgoingLight+=vec3(.30,.30,.36)*.32*smoothstep(.25,.6,N.y);outgoingLight*=.9+.2*fz;
-#endif
+ outgoingLight+=vec3(.30,.30,.36)*.32*smoothstep(.25,.6,N.y);outgoingLight*=.9+.2*fz;}
  float rim=pow(1.-clamp(dot(N,V2),0.,1.),3.);outgoingLight+=vec3(1.,.72,.42)*.22*rim*smoothstep(-.1,.5,N.y);
  // 足もとの土ぼこり
  float du=smoothstep(.34,.02,vWy+.12*(nz-.5));outgoingLight=mix(outgoingLight,vec3(.60,.43,.27)*(.65+.5*fz),du*.42);}
