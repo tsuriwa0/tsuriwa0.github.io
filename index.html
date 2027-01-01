@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>和風ゲーム横丁</title>
-<meta name="claude:search" content="和風ゲーム横丁は、個人制作のブラウザゲームの体験版を集めたホームページ。デッキ構築カードバトル「バトラーサガ」、ブロック崩し防衛「崩し祭」、消しゴム対戦「魔改造消しバト」、はたらく車の相撲「まわし一番」、蛙の縦シューティング「井の中の蛙シューティング」を、登録なしでその場で遊べる。和紙の地に朱と筆文字の落ち着いた見た目。">
+<meta name="claude:search" content="和風ゲーム横丁は、個人制作のブラウザゲームの体験版を集めたホームページ。デッキ構築カードバトル「バトラーサガ」、ブロック崩し防衛「崩し祭」、消しゴム対戦「魔改造消しバト」、はたらく車の相撲「まわし一番」、蛙の縦シューティング「井の中の蛙シューティング」、薪割りと賭場で借金を返す3Dゲーム「博徒の成り上がり」を、登録なしでその場で遊べる。和紙の地に朱と筆文字の落ち着いた見た目。">
 <meta name="description" content="個人制作の和風ブラウザゲームの体験版を、登録なし・無料でその場で遊べます。">
 <meta property="og:title" content="和風ゲーム横丁|ブラウザで遊べる体験版"><meta property="og:description" content="登録なし・無料。押したらすぐ遊べる、個人制作の和風ゲーム集。"><meta property="og:type" content="website"><meta property="og:url" content="https://tsuriwa0.github.io/"><meta property="og:image" content="https://tsuriwa0.github.io/games/saga/ogp.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,11 +46,12 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 .row{display:grid;gap:22px;margin-top:20px}.row article{display:flex;flex-direction:column;background:var(--raised);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .row img{width:100%;aspect-ratio:4/3;object-fit:cover}.row .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;align-items:flex-start}.row h3{font-size:27px}.row .go{margin-top:auto}.row .memo{padding-bottom:6px}
 .also{margin-top:30px;border-top:1.5px solid var(--line)}.also li{list-style:none;border-bottom:1.5px solid var(--line)}.also a{display:grid;gap:0 20px;padding:14px 4px;color:inherit;text-decoration:none}.also b{color:var(--shud);font-size:17px}.also a:hover b{text-decoration:underline}
-@media(min-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.row{grid-template-columns:repeat(4,minmax(0,1fr))}.row h3{font-size:24px}}@media(min-width:800px){.also a{grid-template-columns:13em 1fr}}
+@media(min-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row .wide{grid-column:span 2;display:grid;grid-template-columns:1.25fr 1fr}.row .wide img{height:100%;aspect-ratio:4/3}.row .wide .tx{padding:22px 24px;justify-content:center}.row .wide h3{font-size:30px}.row .wide .go{margin-top:8px}}@media(min-width:1080px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.row .wide{display:flex}.row .wide img{flex:1 1 0;height:0;min-height:380px;aspect-ratio:auto;object-position:50% 22%}.row .wide .tx{flex:none;padding:16px 20px 20px}}@media(min-width:800px){.also a{grid-template-columns:13em 1fr}}
 </style>
 <div class="obi" aria-hidden="true"></div>
 <section class="w games" id="games"><h2>ほかの体験版</h2>
  <div class="row">
+  <article class="wide"><img src="img/bakuto.webp" width="960" height="720" alt="博徒の成り上がりの絵。月を背に、三度笠の博徒が片手で賽を放り、片手に借用証文を握る。斧の柄に鴉が止まっている"><div class="tx"><h3 style="word-break:keep-all">博徒の<wbr>成り上がり</h3><p>借金八千文、期限は五日。昼は河原で薪を割り、夜は賭場でチンチロを張ります。相手の目を盗めば、いかさまも。一人称の3Dゲームです。</p><p class="memo">体験版は三日目の夜まで。闇市と、河原の相撲も1番とれます。スマホでもPCでも。日本語・<span lang="en">English</span>。</p><a class="go" href="#bakuto" aria-label="博徒の成り上がりを遊ぶ">遊ぶ</a></div></article>
   <article><img src="img/kaeru.webp?2" width="800" height="600" alt="井の中の蛙シューティングの絵。赤い前掛けの蛙が、毛の森でノミの群れに立ち向かう"><div class="tx"><h3 style="word-break:keep-all">井の中の蛙<wbr>シューティング</h3><p>小さな蛙が、ノミを倒して食べて大きくなる縦シューティング。敵の弾は「おじぎ」で食べられます。</p><p class="memo">体験版は一面のノミ横綱と、二面の柴犬まで。約6分、音楽つき。スマホの縦画面向き。</p><a class="go" href="#kaeru" aria-label="井の中の蛙シューティングを遊ぶ">遊ぶ</a></div></article>
   <article><img src="img/kuzushi.webp" width="440" height="330" alt="崩し祭の画面。吊られた瓦の山の下を、妖怪の行列が進む"><div class="tx"><h3>崩し祭</h3><p>吊られた瓦の山を大砲で撃ち落とし、下を通る妖怪の行列にぶつけます。</p><p class="memo">体験版は1月から4月の祭りまで。スマホの縦画面向き。</p><a class="go" href="#kuzushi" aria-label="崩し祭を遊ぶ">遊ぶ</a></div></article>
   <article><img src="img/keshi.webp" width="640" height="480" alt="魔改造消しバトの画面。机の上の消しゴムを、白い手袋の手がデコピンでねらう"><div class="tx"><h3>魔改造消しバト</h3><p>改造した消しゴムをデコピンで弾き、相手を机から落とします。</p><p class="memo">体験版は段位戦の8級まで。1台でふたり対戦もできます。</p><a class="go" href="#keshi" aria-label="魔改造消しバトを遊ぶ">遊ぶ</a></div></article>
@@ -71,6 +72,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
  <section id="kansou"><h2>感想をください</h2><p>「ここが難しい」「ここでやめた」の一言が、次の直しに役立ちます。好評だったゲームは、Steamなどで完全版を出す予定です。1分ほど、匿名で送れます。</p>
  <a class="go" id="fm" href="https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform">感想を送る</a></section>
  <section id="news"><h2>更新の記録</h2><dl>
+  <div><dt>2027年1月</dt><dd>博徒の成り上がりの体験版を置きました。昼の薪割り、闇市、夜の賭場、河原の相撲を、三日目の夜まで遊べます。</dd></div>
   <div><dt>2027年1月</dt><dd>井の中の蛙シューティングの体験版を置きました。毛の森のてっぺんで、世界の正体が分かります。蛙やノミは立体の絵になり、ぎりぎりのおじぎを続けると決まる「大見得」も入りました。続きの二面「庭」も遊べます。柴犬は倒さず、遊んで寝かせます。</dd></div>
   <div><dt>2026年12月</dt><dd>まわし一番の体験版を新しくしました。遊びながら覚えられる最初の取組、町ごとの景色、音楽と行司の声が入りました。</dd></div>
   <div><dt>2026年12月</dt><dd>和風ゲーム横丁を開きました。バトラーサガ、崩し祭、魔改造消しバト、まわし一番の体験版を置きました。</dd></div></dl></section>
@@ -89,12 +91,12 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 <script>
 {
 // ゲームを足すときは、ここに1行と、上の「体験版」に1枚足す
-const G={saga:'バトラーサガ',kuzushi:'崩し祭',keshi:'魔改造消しバト',mawashi:'まわし一番',kaeru:'井の中の蛙シューティング',holdem:'夜更かしホールデム'};
+const G={saga:'バトラーサガ',kuzushi:'崩し祭',keshi:'魔改造消しバト',mawashi:'まわし一番',kaeru:'井の中の蛙シューティング',bakuto:'博徒の成り上がり',holdem:'夜更かしホールデム'};
 const F='https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform?usp=pp_url&entry.2113937686=';
 const $=i=>document.getElementById(i),pl=$('play'),fr=$('fr');let from=null;
 function route(){const k=location.hash.slice(1),on=Object.hasOwn(G,k);
  if(!on){window.kiroku?.close();if(!pl.hidden){pl.hidden=true;fr.replaceChildren();document.body.style.overflow='';document.title='和風ゲーム横丁';from?.focus()}return}
- $('pn').textContent=G[k];$('kf').href=F+encodeURIComponent(k==='holdem'||k==='kaeru'?'サイト全体':G[k]);document.title=G[k]+(k==='holdem'?'':' 体験版')+'|和風ゲーム横丁';const p=document.createElement('p');p.textContent='支度中…';
+ $('pn').textContent=G[k];$('kf').href=F+encodeURIComponent(['holdem','kaeru','bakuto'].includes(k)?'サイト全体':G[k]);document.title=G[k]+(k==='holdem'?'':' 体験版')+'|和風ゲーム横丁';const p=document.createElement('p');p.textContent='支度中…';
  const f=document.createElement('iframe');f.title=G[k];f.allow='fullscreen; autoplay';f.src='games/'+k+'/index.html';f.onload=()=>f.focus();window.kiroku?.open(k,f);
  fr.replaceChildren(p,f);pl.hidden=false;document.body.style.overflow='hidden';$('bk').focus()}
 document.querySelectorAll('.row .go,.star .go,.also a').forEach(a=>a.addEventListener('click',()=>{from=a}));
