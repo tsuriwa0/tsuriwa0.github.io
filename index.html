@@ -24,20 +24,18 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 .top a.nm{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.top b{font-size:26px}
 .top nav{margin-left:auto;display:flex;gap:20px}.top nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding-block:10px;white-space:nowrap}.top nav a:hover{color:var(--shud);text-decoration:underline}
 .lead{display:grid;gap:22px;padding-bottom:36px}.lead h1{font-size:clamp(28px,4.4vw,44px)}.lead h1{-webkit-text-stroke-width:1.8px}.lead h1 span{display:inline-block}.lead .in{margin-top:8px;color:var(--sub)}
-.star{display:grid;background:var(--raised);border:2px solid var(--ink);border-radius:12px;overflow:hidden}.star img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.star{display:grid;background:var(--raised);border:2px solid var(--ink);border-radius:12px;overflow:hidden}.star img{width:100%;aspect-ratio:1200/630;object-fit:cover}.pic{display:block}
 .star .tx{padding:20px;display:grid;gap:12px;align-content:center;justify-items:start}.star h2{font-size:32px}.star rt{font:700 13px/1 "Zen Maru Gothic",sans-serif;-webkit-text-stroke:0;color:var(--sub)}
 .memo{font-size:14px;line-height:1.6;color:var(--sub)}.act{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-@media(min-width:900px){.star{grid-template-columns:1.62fr 1fr}.star img{height:100%}.star .tx{padding:28px}.star h2{font-size:38px}}
+@media(min-width:900px){.star{grid-template-columns:1.62fr 1fr}.star .pic,.star img{height:100%}.star .tx{padding:28px}.star h2{font-size:38px}}
+@media(max-width:899px){.lead{gap:12px}.lead h1{font-size:25px}.lead .in{margin-top:4px;font-size:15px}.star .tx{padding:14px 16px 18px;gap:10px}.star h2{font-size:28px}.star .go{width:100%;min-height:54px;font-size:19px}.top{padding-block:8px}}
 @media(max-width:520px){.top b{font-size:24px}.top nav{gap:14px}.top nav a{font-size:14px}.top nav a:first-child{display:none}}
 </style>
 <header class="w top"><a class="nm" href="#top"><img class="han" src="img/icon.svg" alt=""><b class="fude">和風ゲーム横丁</b></a><nav><a href="#games">ゲーム</a><a href="#kansou">感想</a><a href="#news">更新</a></nav></header>
 <main id="top">
 <section class="w lead">
- <div><h1><span>ひと勝負、</span><span>遊んでいってください</span></h1><p class="in">個人で作っているゲームの体験版です。無料・登録なしで、押したらすぐ始まります。好評だったゲームは、Steamなどで完全版を出す予定です。</p></div>
- <article class="star"><img src="img/saga.webp" width="1200" height="630" alt="バトラーサガの看板絵。刀を振る剣士と仲間が、大きな龍に向かっていく">
-  <div class="tx"><h2><ruby>戦人<rt>バトラー</rt></ruby>・<ruby>嵯峨<rt>サガ</rt></ruby></h2><p>カードで戦うデッキ構築ゲームです。戦いの最中に、持っていなかった技を突然「閃く」ことがあります。</p>
-  <p class="memo">体験版は剣士と忍で、第一幕の主・大天狗まで。途中でやめても続きから遊べます。</p>
-  <div class="act"><a class="go" href="#saga">今すぐ遊ぶ</a></div></div></article>
+ <div><h1><span>ひと勝負、</span><span>遊んでいってください</span></h1><p class="in">無料・登録なし。押したらすぐ始まります。</p></div>
+ <article class="star" id="star"></article>
 </section>
 
 <style>
@@ -46,17 +44,32 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 .row{display:grid;gap:22px;margin-top:20px}.row article{display:flex;flex-direction:column;background:var(--raised);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .row img{width:100%;aspect-ratio:4/3;object-fit:cover}.row .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;align-items:flex-start}.row h3{font-size:27px}.row .go{margin-top:auto}.row .memo{padding-bottom:6px}
 .also{margin-top:30px;border-top:1.5px solid var(--line)}.also li{list-style:none;border-bottom:1.5px solid var(--line)}.also a{display:grid;gap:0 20px;padding:14px 4px;color:inherit;text-decoration:none}.also b{color:var(--shud);font-size:17px}.also a:hover b{text-decoration:underline}
-@media(min-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row .wide{grid-column:span 2;display:grid;grid-template-columns:1.25fr 1fr}.row .wide img{height:100%;aspect-ratio:4/3}.row .wide .tx{padding:22px 24px;justify-content:center}.row .wide h3{font-size:30px}.row .wide .go{margin-top:8px}}@media(min-width:1080px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.row .wide{display:flex}.row .wide img{flex:1 1 0;height:0;min-height:380px;aspect-ratio:auto;object-position:50% 22%}.row .wide .tx{flex:none;padding:16px 20px 20px}}@media(min-width:800px){.also a{grid-template-columns:13em 1fr}}
+.row rt{font:700 11px/1 "Zen Maru Gothic",sans-serif;-webkit-text-stroke:0;color:var(--sub)}
+@media(max-width:639px){.row{gap:14px}.row article{display:grid;grid-template-columns:36% 1fr}.row .pic,.row img{height:100%}.row img{aspect-ratio:auto}.row .tx{padding:12px 14px 14px;gap:6px}.row h3{font-size:21px}.row p{font-size:14px;line-height:1.55}.row .memo{display:none}.row .go{min-height:44px}}
+@media(min-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:800px){.also a{grid-template-columns:13em 1fr}}
 </style>
 <div class="obi" aria-hidden="true"></div>
 <section class="w games" id="games"><h2>ほかの体験版</h2>
  <div class="row">
-  <article class="wide"><img src="img/bakuto.webp" width="960" height="720" alt="博徒の成り上がりの絵。月を背に、三度笠の博徒が片手で賽を放り、片手に借用証文を握る。斧の柄に鴉が止まっている"><div class="tx"><h3 style="word-break:keep-all">博徒の<wbr>成り上がり</h3><p>借金八千文、期限は五日。昼は河原で薪を割り、夜は賭場でチンチロを張ります。相手の目を盗めば、いかさまも。一人称の3Dゲームです。</p><p class="memo">体験版は三日目の夜まで。闇市と、河原の相撲も1番とれます。スマホでもPCでも。日本語・<span lang="en">English</span>。</p><a class="go" href="#bakuto" aria-label="博徒の成り上がりを遊ぶ">遊ぶ</a></div></article>
-  <article><img src="img/kaeru.webp?2" width="800" height="600" alt="井の中の蛙シューティングの絵。赤い前掛けの蛙が、毛の森でノミの群れに立ち向かう"><div class="tx"><h3 style="word-break:keep-all">井の中の蛙<wbr>シューティング</h3><p>小さな蛙が、ノミを倒して食べて大きくなる縦シューティング。敵の弾は「おじぎ」で食べられます。</p><p class="memo">体験版は一面のノミ横綱と、二面の柴犬まで。約6分、音楽つき。スマホの縦画面向き。</p><a class="go" href="#kaeru" aria-label="井の中の蛙シューティングを遊ぶ">遊ぶ</a></div></article>
-  <article><img src="img/kuzushi.webp" width="440" height="330" alt="崩し祭の画面。吊られた瓦の山の下を、妖怪の行列が進む"><div class="tx"><h3>崩し祭</h3><p>吊られた瓦の山を大砲で撃ち落とし、下を通る妖怪の行列にぶつけます。</p><p class="memo">体験版は1月から4月の祭りまで。スマホの縦画面向き。</p><a class="go" href="#kuzushi" aria-label="崩し祭を遊ぶ">遊ぶ</a></div></article>
-  <article><img src="img/keshi.webp" width="640" height="480" alt="魔改造消しバトの画面。机の上の消しゴムを、白い手袋の手がデコピンでねらう"><div class="tx"><h3>魔改造消しバト</h3><p>改造した消しゴムをデコピンで弾き、相手を机から落とします。</p><p class="memo">体験版は段位戦の8級まで。1台でふたり対戦もできます。</p><a class="go" href="#keshi" aria-label="魔改造消しバトを遊ぶ">遊ぶ</a></div></article>
-  <article><img src="img/mawashi.webp" width="800" height="600" alt="まわし一番の画面。ミキサー車の力士が鉄球をぶつけ、ダンプの力士がのけぞる"><div class="tx"><h3>まわし一番</h3><p>はたらく車のパーツで力士を組み立てます。相撲は自動、勝敗は組み合わせ次第。行司の声とお囃子つきです。</p><p class="memo">体験版は2つ目の町まで。日本語・<span lang="en">English</span>・<span lang="zh-Hans">简体中文</span>で遊べます。</p><a class="go" href="#mawashi" aria-label="まわし一番を遊ぶ">遊ぶ</a></div></article>
+  <article data-k="saga"><img src="img/saga.webp" width="1200" height="630" alt="バトラーサガの看板絵。刀を振る剣士と仲間が、大きな龍に向かっていく"><div class="tx"><h3><ruby>戦人<rt>バトラー</rt></ruby>・<ruby>嵯峨<rt>サガ</rt></ruby></h3><p>カードで戦うデッキ構築ゲームです。戦いの最中に、持っていなかった技を突然「閃く」ことがあります。</p><p class="memo">体験版は剣士と忍で、第一幕の主・大天狗まで。途中でやめても続きから遊べます。</p><a class="go" href="#saga" aria-label="バトラーサガを遊ぶ">遊ぶ</a></div></article>
+  <article data-k="bakuto"><img src="img/bakuto.webp" width="960" height="720" alt="博徒の成り上がりの絵。月を背に、三度笠の博徒が片手で賽を放り、片手に借用証文を握る。斧の柄に鴉が止まっている"><div class="tx"><h3 style="word-break:keep-all">博徒の<wbr>成り上がり</h3><p>借金八千文、期限は五日。昼は河原で薪を割り、夜は賭場でチンチロを張ります。相手の目を盗めば、いかさまも。一人称の3Dゲームです。</p><p class="memo">体験版は三日目の夜まで。闇市と、河原の相撲も1番とれます。スマホでもPCでも。日本語・<span lang="en">English</span>。</p><a class="go" href="#bakuto" aria-label="博徒の成り上がりを遊ぶ">遊ぶ</a></div></article>
+  <article data-k="kaeru"><img src="img/kaeru.webp?2" width="800" height="600" alt="井の中の蛙シューティングの絵。赤い前掛けの蛙が、毛の森でノミの群れに立ち向かう"><div class="tx"><h3 style="word-break:keep-all">井の中の蛙<wbr>シューティング</h3><p>小さな蛙が、ノミを倒して食べて大きくなる縦シューティング。敵の弾は「おじぎ」で食べられます。</p><p class="memo">体験版は一面のノミ横綱と、二面の柴犬まで。約6分、音楽つき。スマホの縦画面向き。</p><a class="go" href="#kaeru" aria-label="井の中の蛙シューティングを遊ぶ">遊ぶ</a></div></article>
+  <article data-k="kuzushi"><img src="img/kuzushi.webp" width="440" height="330" alt="崩し祭の画面。吊られた瓦の山の下を、妖怪の行列が進む"><div class="tx"><h3>崩し祭</h3><p>吊られた瓦の山を大砲で撃ち落とし、下を通る妖怪の行列にぶつけます。</p><p class="memo">体験版は1月から4月の祭りまで。スマホの縦画面向き。</p><a class="go" href="#kuzushi" aria-label="崩し祭を遊ぶ">遊ぶ</a></div></article>
+  <article data-k="keshi"><img src="img/keshi.webp" width="640" height="480" alt="魔改造消しバトの画面。机の上の消しゴムを、白い手袋の手がデコピンでねらう"><div class="tx"><h3>魔改造消しバト</h3><p>改造した消しゴムをデコピンで弾き、相手を机から落とします。</p><p class="memo">体験版は段位戦の8級まで。1台でふたり対戦もできます。</p><a class="go" href="#keshi" aria-label="魔改造消しバトを遊ぶ">遊ぶ</a></div></article>
+  <article data-k="mawashi"><img src="img/mawashi.webp" width="800" height="600" alt="まわし一番の画面。ミキサー車の力士が鉄球をぶつけ、ダンプの力士がのけぞる"><div class="tx"><h3>まわし一番</h3><p>はたらく車のパーツで力士を組み立てます。相撲は自動、勝敗は組み合わせ次第。行司の声とお囃子つきです。</p><p class="memo">体験版は2つ目の町まで。日本語・<span lang="en">English</span>・<span lang="zh-Hans">简体中文</span>で遊べます。</p><a class="go" href="#mawashi" aria-label="まわし一番を遊ぶ">遊ぶ</a></div></article>
  </div>
+<script>
+// 動画を出す日の19時(日本時間)から、そのゲームを先頭に置く。予定を足すときは1行足す
+const HI=[['2027-01-02','bakuto'],['2027-01-03','kaeru'],['2027-01-04','kuzushi'],['2027-01-05','kaeru'],['2027-01-06','keshi'],['2027-01-07','mawashi'],['2027-01-09','saga']];
+const STAR=(HI.filter(h=>Date.now()>=Date.parse(h[0]+'T19:00:00+09:00')).pop()||HI[0])[1];
+{const all=[...document.querySelectorAll('.row article')];
+for(const a of all){const l=document.createElement('a');l.className='pic';l.href='#'+a.dataset.k;l.tabIndex=-1;l.setAttribute('aria-hidden','true');a.prepend(l);l.append(a.querySelector('img'))}
+const a=all.find(x=>x.dataset.k===STAR),s=document.getElementById('star');
+s.append(...a.childNodes);a.remove();
+const h=document.createElement('h2');h.append(...s.querySelector('h3').childNodes);h.style.wordBreak='keep-all';s.querySelector('h3').replaceWith(h);
+const g=s.querySelector('.go');g.textContent='今すぐ遊ぶ';h.after(g);
+const m=s.querySelector('img');if(STAR!=='saga')m.src='img/ogp_'+STAR+'.jpg'}
+</script>
  <ul class="also">
   <li><a href="#holdem"><b>夜更かしホールデム</b><span>CPUと打って一手ずつ振り返る、ポーカーの練習場。お金は賭けません。</span></a></li>
  </ul>
@@ -90,7 +103,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;max-width:100%;height:a
 <script src="kiroku.js"></script>
 <script>
 {
-// ゲームを足すときは、ここに1行と、上の「体験版」に1枚足す
+// ゲームを足すときは、ここに1行と、上の「体験版」に1枚(data-k付き)足す。先頭に出すゲームは HI の予定表で決まる
 const G={saga:'バトラーサガ',kuzushi:'崩し祭',keshi:'魔改造消しバト',mawashi:'まわし一番',kaeru:'井の中の蛙シューティング',bakuto:'博徒の成り上がり',holdem:'夜更かしホールデム'};
 const F='https://docs.google.com/forms/d/e/1FAIpQLSfXUClW-ddbiQ71HMmZgMI7okfDR0dEMGKQ5XwP9STYh_tXJw/viewform?usp=pp_url&entry.2113937686=';
 const $=i=>document.getElementById(i),pl=$('play'),fr=$('fr');let from=null;
@@ -99,9 +112,9 @@ function route(){const k=location.hash.slice(1),on=Object.hasOwn(G,k);
  $('pn').textContent=G[k];$('kf').href=F+encodeURIComponent(['holdem','kaeru','bakuto'].includes(k)?'サイト全体':G[k]);document.title=G[k]+(k==='holdem'?'':' 体験版')+'|和風ゲーム横丁';const p=document.createElement('p');p.textContent='支度中…';
  const f=document.createElement('iframe');f.title=G[k];f.allow='fullscreen; autoplay';f.src='games/'+k+'/index.html';f.onload=()=>f.focus();window.kiroku?.open(k,f);
  fr.replaceChildren(p,f);pl.hidden=false;document.body.style.overflow='hidden';$('bk').focus()}
-document.querySelectorAll('.row .go,.star .go,.also a').forEach(a=>a.addEventListener('click',()=>{from=a}));
+document.querySelectorAll('.row a,.star a,.also a').forEach(a=>a.addEventListener('click',()=>{from=a}));
 $('kf').onclick=$('fm').onclick=()=>{window.kiroku?.form()};
-$('bk').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();location.hash=location.hash==='#saga'?'top':'games'};
+$('bk').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();location.hash=location.hash==='#'+STAR?'top':'games'};
 if(!pl.requestFullscreen)$('fs').hidden=true;
 $('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen()).catch(()=>{$('fs').hidden=true})};
 addEventListener('hashchange',route);route();
